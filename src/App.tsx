@@ -661,7 +661,10 @@ function ConnectionsGame() {
       <div className="section-heading">
         <p className="eyebrow">A little interlude</p>
         <h2>make the connection</h2>
-        <p>Find four groups of four words. Each group shares a secret theme.Example: Animals: Dog, Cat, Cow, Pig.</p>
+        <p className="game__instructions">
+          How to Play: Select four tiles that share a connection, then choose Submit. Find
+          all four groups to complete the picture.
+        </p>
       </div>
       <div className="game-board">
         <div
