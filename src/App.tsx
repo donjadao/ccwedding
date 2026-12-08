@@ -470,14 +470,6 @@ function WeddingParty() {
   )
 }
 
-import wavesPic from "./imports/waves.png"
-import frolick from "./imports/GalleryPics/1.png"
-import aura from "./imports/GalleryPics/2.png"
-import sprawled from "./imports/GalleryPics/3.png"
-import pointing from "./imports/GalleryPics/4.png"
-import reading from "./imports/GalleryPics/5.png"
-import laughing from "./imports/GalleryPics/6.png"
-
 const galleryPhotos = [
   {
     src: couplePhoto,
