@@ -27,6 +27,15 @@ import calcifer from "./imports/ghibli/calcifer.png"
 import toto from "./imports/ghibli/toto.png"
 import jiji from "./imports/ghibli/jiji.png"
 
+import WavesPic from "./imports/SanDiego/pic10.png"
+import Reading from "./imports/SanDiego/pic5.png"
+import HandHolding from "./imports/SanDiego/pic11.png"
+import bnwLaughing from "./imports/SanDiego/pic1.png"
+import Walking from "./imports/SanDiego/pic8.png"
+import ShoulderCloseUp from "./imports/SanDiego/pic13.png"
+import spinning from "./imports/SanDiego/pic3.png"
+import bnwCheektoCheek from "./imports/SanDiego/pic9.png"
+
 const WEDDING_DATE = new Date("2027-05-01T13:00:00-05:00").getTime()
 
 function getCountdown() {
@@ -243,7 +252,7 @@ function Hero() {
       </div>
       <div className="polaroid hero__photo">
         <span className="tape" />
-        <img src={couplePhoto} alt="Chi Tai and Christine together" />
+        <img src={WavesPic} alt="Chi Tai and Christine together" />
         <p>wow what a cool pic ♡</p>
       </div>
       <div
@@ -462,6 +471,44 @@ function WeddingParty() {
   )
 }
 
+const galleryPhotos = [
+  {
+    src: couplePhoto,
+    alt: "Chi Tai and Christine together",
+    caption: "The two of us",
+  },
+  {
+    src: Reading,
+    alt: "Image of Couple Reading on Grassy Field",
+    caption: "Reading",
+  },
+  {
+    src: HandHolding,
+    alt: "Couple Holding Hands infront of rocky cliff",
+    caption: "Wow they're holding hands",
+  },
+  {
+    src: bnwLaughing,
+    alt: "Chi Tai and Christine laughing at a joke",
+    caption: "Har Har Har",
+  },
+  {
+    src: Walking,
+    alt: "Chi Tai and Christine walking on a beach path",
+    caption: "A Rocky Aisle",
+  },
+  {
+    src: spinning,
+    alt: "Chi Tai Spinning Christine",
+    caption: "A Spin",
+  },
+  {
+    src: bnwCheektoCheek,
+    alt: "Chi Tai and Christine together",
+    caption: "This is my favorite photo",
+  },
+]
+
 function Gallery() {
   return (
     <section className="gallery section" id="gallery">
@@ -475,20 +522,14 @@ function Gallery() {
         <h2>our moments</h2>
       </div>
       <div className="gallery__grid">
-        {[
-          "The two of us",
-          "Favorite days",
-          "Here and now",
-          "All our love",
-          "The best is yet to come",
-        ].map((caption, index) => (
+        {galleryPhotos.map((photo, index) => (
           <figure
             className={`polaroid gallery__photo gallery__photo--${index + 1}`}
-            key={caption}
+            key={`${photo.caption}-${index}`}
           >
             <span className="tape" />
-            <img src={couplePhoto} alt={caption} />
-            <figcaption>{caption}</figcaption>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption>{photo.caption}</figcaption>
           </figure>
         ))}
       </div>
