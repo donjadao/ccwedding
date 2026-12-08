@@ -27,14 +27,14 @@ import calcifer from "./imports/ghibli/calcifer.png"
 import toto from "./imports/ghibli/toto.png"
 import jiji from "./imports/ghibli/jiji.png"
 
-import WavesPic from "./imports/SanDiego/pic10.png"
-import Reading from "./imports/SanDiego/pic5.png"
-import HandHolding from "./imports/SanDiego/pic11.png"
-import bnwLaughing from "./imports/SanDiego/pic1.png"
-import Walking from "./imports/SanDiego/pic8.png"
-import ShoulderCloseUp from "./imports/SanDiego/pic13.png"
-import spinning from "./imports/SanDiego/pic3.png"
-import bnwCheektoCheek from "./imports/SanDiego/pic9.png"
+import WavesPic from "./imports/SanDiego/pic10.jpg"
+import Reading from "./imports/SanDiego/pic5.jpg"
+import HandHolding from "./imports/SanDiego/pic11.jpg"
+import bnwLaughing from "./imports/SanDiego/pic1.jpg"
+import Walking from "./imports/SanDiego/pic8.jpg"
+import ShoulderCloseUp from "./imports/SanDiego/pic13.jpg"
+import spinning from "./imports/SanDiego/pic3.jpg"
+import bnwCheektoCheek from "./imports/SanDiego/pic9.jpg"
 
 const WEDDING_DATE = new Date("2027-05-01T13:00:00-05:00").getTime()
 
