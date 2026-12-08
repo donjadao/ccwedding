@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import calendarIconSvg from "./imports/calendar-icon.svg?raw"
 import citrusFruitImage from "./imports/watercolors/oranges.png"
 import pearFruitImage from "./imports/watercolors/lemons.png"
@@ -9,9 +9,16 @@ import orangeFlowersImage from "./imports/watercolors/orange_flowers.png"
 import pinkFlowersImage from "./imports/watercolors/pink_flowers.png"
 import yellowFlowersImage from "./imports/watercolors/yellow_flowers.png"
 
-import successCheckSvg from "./imports/success-check.svg?raw"
 import venueIconSvg from "./imports/venue-icon.svg?raw"
 import weddingLogo from "./imports/wedding-monogram.svg"
+import anetPhoto from "./imports/WeddingPFP/Anet.png"
+import breAnnaPhoto from "./imports/WeddingPFP/BreAnna.png"
+import christinePhoto from "./imports/WeddingPFP/Christine.png"
+import ctPhoto from "./imports/WeddingPFP/CT.png"
+import helenPhoto from "./imports/WeddingPFP/Helen.png"
+import lesliePhoto from "./imports/WeddingPFP/Leslie.png"
+import lilianPhoto from "./imports/WeddingPFP/Lilian.png"
+import victoriaPhoto from "./imports/WeddingPFP/Victoria.png"
 
 import soot1 from "./imports/ghibli/soot1.png"
 import soot2 from "./imports/ghibli/soot2.png"
@@ -154,6 +161,7 @@ const navLinks = [
   ["Wedding Party", "wedding-party"],
   ["Gallery", "gallery"],
   ["Play", "play-a-game"],
+  ["FAQ", "faq"],
 ]
 
 function Nav() {
@@ -267,7 +275,7 @@ const eventDetails = [
   {
     icon: calendarIconSvg,
     label: "Wedding Ceremony",
-    time: "1:00 PM",
+    time: "2:00 PM",
     title: "St. Andrew Dung Lac Catholic Church",
     address: "3115 SW 59th St, Oklahoma City, OK 73159",
   },
@@ -319,22 +327,28 @@ function Details() {
   )
 }
 
-const bridesParty = [
-  { name: "Add name", role: "Maid of Honor" },
-  { name: "Add name", role: "Bridesmaid" },
-  { name: "Add name", role: "Bridesmaid" },
-  { name: "Add name", role: "Bridesmaid" },
-  { name: "Add name", role: "Bridesmaid" },
-  { name: "Add name", role: "Bridesmaid" },
+type WeddingPartyMember = {
+  name: string
+  role: string
+  image?: string
+}
+
+const bridesParty: WeddingPartyMember[] = [
+  { name: "Victoria Sestak", role: "Matron of Honor", image: victoriaPhoto },
+  { name: "Lilian Hoang", role: "Maid of Honor", image: lilianPhoto },
+  { name: "Helen McGlauflin", role: "Bridesmaid", image: helenPhoto },
+  { name: "BreAnna Le", role: "Bridesmaid", image: breAnnaPhoto },
+  { name: "Anet Zacharia", role: "Bridesmaid", image: anetPhoto },
+  { name: "Leslie Pham", role: "Bridesmaid", image: lesliePhoto },
 ]
 
-const groomsParty = [
-  { name: "Add name", role: "Best Man" },
-  { name: "Add name", role: "Groomsman" },
-  { name: "Add name", role: "Groomsman" },
-  { name: "Add name", role: "Groomsman" },
-  { name: "Add name", role: "Groomsman" },
-  { name: "Add name", role: "Groomsman" },
+const groomsParty: WeddingPartyMember[] = [
+  { name: "David Emesiani", role: "Best Man" },
+  { name: "Long Pham", role: "Groomsman" },
+  { name: "Lan Pham", role: "Groomsman" },
+  { name: "Andy Phamille", role: "Groomsman" },
+  { name: "Tony Phamille", role: "Groomsman" },
+  { name: "Danny Pham", role: "Groomsman" },
 ]
 
 type WeddingPartySide = "bride" | "groom"
@@ -350,7 +364,8 @@ function WeddingParty() {
     side: WeddingPartySide,
     coupleName: string,
     coupleRole: string,
-    members: typeof bridesParty,
+    coupleImage: string,
+    members: WeddingPartyMember[],
   ) => {
     const isExpanded = expandedSides[side]
 
@@ -373,7 +388,7 @@ function WeddingParty() {
             }))
           }
         >
-          <img src={couplePhoto} alt={coupleName} />
+          <img src={coupleImage} alt={coupleName} />
           <span className="party-couple__label">
             <b>{coupleName}</b>
             <small>{coupleRole} · tap to meet their side</small>
@@ -392,7 +407,16 @@ function WeddingParty() {
               aria-label={`${member.name}, ${member.role}`}
               key={`${member.role}-${index}`}
             >
-              <img src={couplePhoto} alt="" loading="lazy" />
+              {member.image ? (
+                <img src={member.image} alt="" loading="lazy" />
+              ) : (
+                <span className="party-person__placeholder" aria-hidden="true">
+                  {member.name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")}
+                </span>
+              )}
               <span className="party-person__label">
                 <b>{member.name}</b>
                 <small>{member.role}</small>
@@ -419,11 +443,17 @@ function WeddingParty() {
         </p>
       </div>
       <div className="party-web">
-        {renderSide("bride", "Christine", "Bride", bridesParty)}
+        {renderSide(
+          "bride",
+          "Christine",
+          "Bride",
+          christinePhoto,
+          bridesParty,
+        )}
         <div className="party-web__heart" aria-hidden="true">
           <Monogram />
         </div>
-        {renderSide("groom", "Chi Tai", "Groom", groomsParty)}
+        {renderSide("groom", "Chi Tai", "Groom", ctPhoto, groomsParty)}
       </div>
       <p className="party-hint">
         Hover or focus on each portrait to see their name and role.
@@ -668,25 +698,178 @@ function ConnectionsGame() {
   )
 }
 
-function RSVP() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    guests: "1",
-    attending: "yes",
-    dietary: "",
-    message: "",
-  })
-  const [submitted, setSubmitted] = useState(false)
-  const firstName = useMemo(() => form.name.trim().split(" ")[0], [form.name])
-  const update = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-  ) =>
-    setForm((current) => ({
-      ...current,
-      [event.target.name]: event.target.value,
-    }))
+const faqItems = [
+  {
+    question: "Where can we stay?",
+    answer:
+      "We have reserved a block of rooms at Fordson Hotel. Please book through our hotel link by 1 April 2027 to receive our group discount rate.",
+    linkPlaceholder: "Hotel booking link coming soon",
+  },
+  {
+    question: "What time should I arrive?",
+    answer:
+      "Our wedding Mass begins promptly at 2:00 PM. We recommend arriving 15–30 minutes early to park, settle in, and grab a seat.",
+  },
+  {
+    question: "Do I have to be Catholic or religious to attend the ceremony?",
+    answer:
+      "No, not at all! Everyone is absolutely welcome, and we would love you to be present for the wedding Mass. It is such a special and meaningful part of our marriage celebration, and sharing this moment with the people we love most would make it even more memorable.",
+  },
+  {
+    question: "What is the dress code?",
+    answer:
+      "The dress code is cocktail, formal, or traditional! Feel free to wear an áo dài for the ceremony, reception, or both. We are leaning into a beautiful, bright palette and would love for our guests to look extra springy, summery, and colorful, so feel free to wear any color you’d like! The only request we have is to leave the white to the bride and groom.",
+  },
+  {
+    question: "Can I bring a +1?",
+    answer:
+      "We have a strict guest limit to stay within our venue capacity. Your invitation will explicitly name everyone invited (for example, “John Pham & Guest” or just “John Pham”). Thank you for understanding!",
+  },
+  {
+    question: "Is there parking at the venue?",
+    answer:
+      "Yes, free parking is available on-site at the venue. The yellow highlighted areas on the parking map will indicate public parking locations, but please note that spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so don’t worry about paying a meter—you might just have to walk a bit.",
+    hasMapPlaceholder: true,
+  },
+]
 
+function FAQ() {
+  return (
+    <section className="faq section" id="faq">
+      <div className="section-heading">
+        <p className="eyebrow">Good to know</p>
+        <h2>frequently asked questions</h2>
+        <p>Everything you need to celebrate with us.</p>
+      </div>
+      <div className="faq__list">
+        {faqItems.map((item, index) => (
+          <details className="faq__item" key={item.question} open={index === 0}>
+            <summary>
+              <span>{item.question}</span>
+              <span className="faq__plus" aria-hidden="true" />
+            </summary>
+            <div className="faq__answer">
+              <p>{item.answer}</p>
+              {item.linkPlaceholder && (
+                <span className="faq__link-placeholder">
+                  {item.linkPlaceholder}
+                </span>
+              )}
+              {item.hasMapPlaceholder && (
+                <div
+                  className="faq__map-placeholder"
+                  role="img"
+                  aria-label="Placeholder for a map of public parking near the venue"
+                >
+                  <span className="faq__map-road faq__map-road--horizontal" />
+                  <span className="faq__map-road faq__map-road--vertical" />
+                  <span className="faq__map-block faq__map-block--one" />
+                  <span className="faq__map-block faq__map-block--two" />
+                  <span className="faq__map-block faq__map-block--three" />
+                  <strong>Parking map coming soon</strong>
+                  <small>Public parking areas will be highlighted in yellow.</small>
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+type OursvpInitOptions = {
+  element: HTMLElement | null
+  eventId: string
+  showBackBtn: boolean
+  language: string
+}
+
+type OursvpFunction = {
+  (command: "init", options: OursvpInitOptions): void
+  q?: [string, OursvpInitOptions][]
+}
+
+declare global {
+  interface Window {
+    oursvp?: OursvpFunction
+  }
+}
+
+const RSVP_STYLE_PROPERTIES = {
+  "--bg-color": "#F0EDE1",
+  "--text-color": "#3F4B36",
+  "--heading-color": "#2F3A2B",
+  "--date-color": "#6E7A5C",
+  "--accent-color": "#5A6B4F",
+  "--button-bg-color": "transparent",
+  "--button-text-color": "#2F3A2B",
+  "--border-color": "#8FA080",
+  "--button-shape": "999px",
+  "--button-border-width": "1px",
+}
+
+const RSVP_FALLBACK_URL =
+  "https://www.oursvp.app/events?id=wmclxgHmG5z3Nbh7PNDD&bgColor=F0EDE1&textColor=3F4B36&headingColor=2F3A2B&dateColor=6E7A5C&accentColor=5A6B4F&buttonBgColor=transparent&buttonTextColor=2F3A2B&buttonBorderColor=8FA080&buttonBorderRadius=999&buttonBorderWidth=1"
+
+function OursvpWidget() {
+  useEffect(() => {
+    const widgetElement = document.getElementById("rsvp-widget")
+    const bodyStyle = document.body.style
+    const previousStyles = Object.fromEntries(
+      Object.keys(RSVP_STYLE_PROPERTIES).map((property) => [
+        property,
+        bodyStyle.getPropertyValue(property),
+      ]),
+    )
+
+    Object.entries(RSVP_STYLE_PROPERTIES).forEach(([property, value]) => {
+      bodyStyle.setProperty(property, value)
+    })
+
+    document.getElementById("oursvp-widget-script")?.remove()
+
+    if (!document.getElementById("widget-oursvp")) {
+      if (!window.oursvp || !window.oursvp.q) {
+        const queuedOursvp = ((
+          command: "init",
+          options: OursvpInitOptions,
+        ) => {
+          queuedOursvp.q = queuedOursvp.q || []
+          queuedOursvp.q.push([command, options])
+        }) as OursvpFunction
+        window.oursvp = queuedOursvp
+      }
+
+      window.oursvp("init", {
+        element: widgetElement,
+        eventId: "wmclxgHmG5z3Nbh7PNDD",
+        showBackBtn: false,
+        language: "english",
+      })
+
+      if (!document.getElementById("oursvp")) {
+        const script = document.createElement("script")
+        script.id = "oursvp"
+        script.src = "https://www.oursvp.app/widget/widget.js"
+        script.async = true
+        const firstScript = document.getElementsByTagName("script")[0]
+        firstScript.parentNode?.insertBefore(script, firstScript)
+      }
+    }
+
+    return () => {
+      Object.entries(previousStyles).forEach(([property, value]) => {
+        if (value) bodyStyle.setProperty(property, value)
+        else bodyStyle.removeProperty(property)
+      })
+    }
+  }, [])
+
+  return <div id="rsvp-widget" aria-label="Wedding RSVP form" />
+}
+
+function RSVP() {
   return (
     <section className="rsvp section" id="rsvp">
       <div className="rsvp__card">
@@ -699,85 +882,16 @@ function RSVP() {
           </p>
           <Monogram />
         </div>
-        {submitted ? (
-          <div className="rsvp__thanks">
-            <Artwork source={successCheckSvg} />
-            <h3>Thank you, {firstName || "friend"}!</h3>
-            <p>We can&apos;t wait to celebrate with you.</p>
-          </div>
-        ) : (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
-              setSubmitted(true)
-            }}
-          >
-            <label>
-              Full name
-              <input
-                required
-                name="name"
-                value={form.name}
-                onChange={update}
-                placeholder="Your name"
-              />
-            </label>
-            <label>
-              Email
-              <input
-                required
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={update}
-                placeholder="you@email.com"
-              />
-            </label>
-            <div className="form-row">
-              <label>
-                Attending?
-                <select
-                  name="attending"
-                  value={form.attending}
-                  onChange={update}
-                >
-                  <option value="yes">Joyfully accepts</option>
-                  <option value="no">Regretfully declines</option>
-                </select>
-              </label>
-              <label>
-                Guests
-                <select name="guests" value={form.guests} onChange={update}>
-                  {["1", "2", "3", "4"].map((number) => (
-                    <option key={number}>{number}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <label>
-              Dietary requirements
-              <input
-                name="dietary"
-                value={form.dietary}
-                onChange={update}
-                placeholder="Allergies or preferences"
-              />
-            </label>
-            <label>
-              Message
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={update}
-                rows={3}
-                placeholder="A note for the happy couple…"
-              />
-            </label>
-            <button className="pill" type="submit">
-              Send RSVP
-            </button>
-          </form>
-        )}
+        <div className="rsvp__widget">
+          <OursvpWidget />
+          <p className="rsvp__fallback">
+            Having trouble with the form?{" "}
+            <a href={RSVP_FALLBACK_URL} target="_blank" rel="noreferrer">
+              Open RSVP in a new tab
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </section>
   )
@@ -806,6 +920,7 @@ export default function App() {
         <WeddingParty />
         <Gallery />
         <ConnectionsGame />
+        <FAQ />
         <RSVP />
       </main>
       <Footer />
