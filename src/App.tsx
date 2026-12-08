@@ -796,6 +796,7 @@ type OursvpFunction = {
 declare global {
   interface Window {
     oursvp?: OursvpFunction
+    "loaded-oursvp"?: boolean
   }
 }
 
@@ -816,6 +817,8 @@ const RSVP_FALLBACK_URL =
   "https://www.oursvp.app/events?id=wmclxgHmG5z3Nbh7PNDD&bgColor=F0EDE1&textColor=3F4B36&headingColor=2F3A2B&dateColor=6E7A5C&accentColor=5A6B4F&buttonBgColor=transparent&buttonTextColor=2F3A2B&buttonBorderColor=8FA080&buttonBorderRadius=999&buttonBorderWidth=1"
 
 function OursvpWidget() {
+  const [refreshCount, setRefreshCount] = useState(0)
+
   useEffect(() => {
     const widgetElement = document.getElementById("rsvp-widget")
     const bodyStyle = document.body.style
@@ -862,14 +865,30 @@ function OursvpWidget() {
     }
 
     return () => {
+      document.getElementById("widget-oursvp")?.remove()
+      document.getElementById("oursvp")?.remove()
+      delete window.oursvp
+      delete window["loaded-oursvp"]
+
       Object.entries(previousStyles).forEach(([property, value]) => {
         if (value) bodyStyle.setProperty(property, value)
         else bodyStyle.removeProperty(property)
       })
     }
-  }, [])
+  }, [refreshCount])
 
-  return <div id="rsvp-widget" aria-label="Wedding RSVP form" />
+  return (
+    <>
+      <div id="rsvp-widget" aria-label="Wedding RSVP form" />
+      <button
+        className="rsvp__refresh"
+        type="button"
+        onClick={() => setRefreshCount((current) => current + 1)}
+      >
+        Refresh RSVP form
+      </button>
+    </>
+  )
 }
 
 function RSVP() {
