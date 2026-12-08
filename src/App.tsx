@@ -27,7 +27,7 @@ import calcifer from "./imports/ghibli/calcifer.png"
 import toto from "./imports/ghibli/toto.png"
 import jiji from "./imports/ghibli/jiji.png"
 
-import wavesPic from "./imports/waves.png"
+import wavesPic from "./imports/Waves.png"
 import frolick from "./imports/GalleryPics/1.png"
 import aura from "./imports/GalleryPics/2.png"
 import sprawled from "./imports/GalleryPics/3.png"
