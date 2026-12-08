@@ -498,37 +498,32 @@ function Gallery() {
 
 const connectionGroups = [
   {
-    key: "C & C",
-    title: "Things with C and C initialism",
-    words: [
-      "Chi Tai Pham and Christine Hoang",
-      "Campus Corner",
-      "Closed Captions",
-      "Carbon Copy",
-    ],
+    key: "CC initialism",
+    title: "CC initialism",
+    words: ["Chi Tai, Christine", "Civic Center", "Con Chúa", "Cute Couple"],
     className: "coral",
   },
   {
-    key: "Famous Couples",
-    title: "Artist and Athlete Couples",
+    key: "Things We Look Forward To",
+    title: "Things We Look Forward To",
     words: [
-      "Madison Beer and Justin Herbert",
-      "Megan Thee Stallion and Klay Thompson",
-      "Taylor Swift and Travis Kelce",
-      "Hailee Steinfeld and Josh Allen",
+      "Living Together",
+      "Seeing Each Other Every Day",
+      "Getting Dogs",
+      "Hosting You!",
     ],
     className: "green",
   },
   {
-    key: "sports",
-    title: "Different Sports",
-    words: ["Cross Country", "Basketball", "Water Polo", "Football"],
+    key: "Marry Me / Marry You",
+    title: "Marry Me / Marry You",
+    words: ["Bruno Mars", "Chicken", "Jason Derulo", "Train"],
     className: "orange",
   },
   {
-    key: "intellectual property",
-    title: "Types of Intellectual Property",
-    words: ["Creative Commons", "Trademark", "Patent", "Copyright"],
+    key: "Things We Will Have At Our Wedding",
+    title: "Things We Will Have At Our Wedding",
+    words: ["Live Music", "Matcha", "Lion Dancing", "Tears"],
     className: "yellow",
   },
 ]
@@ -628,7 +623,16 @@ function ConnectionsGame() {
         <p>Find four groups of four words. Each group shares a secret theme.Example: Animals: Dog, Cat, Cow, Pig.</p>
       </div>
       <div className="game-board">
-        <div className="solved-groups">
+        <div
+          className={`solved-groups ${
+            solved.length ? "solved-groups--revealing" : ""
+          }`}
+          style={
+            solved.length
+              ? { backgroundImage: `url(${couplePhoto})` }
+              : undefined
+          }
+        >
           {connectionGroups
             .filter((group) => solved.includes(group.key))
             .map((group) => (
@@ -636,7 +640,6 @@ function ConnectionsGame() {
                 className={`solved-group ${group.className}`}
                 key={group.key}
               >
-                {!lost && <img src={couplePhoto} alt="" aria-hidden="true" />}
                 <div>
                   <b>{group.title}</b>
                   <span>{group.words.join(" · ")}</span>
