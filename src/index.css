@@ -605,6 +605,16 @@ img { display: block; max-width: 100%; }
 }
 .game::before { background: radial-gradient(circle at 1rem 0, transparent 1rem, var(--paper-warm) 1.04rem) 0 0/2rem 1.2rem repeat-x; }
 .game__fruit { position: absolute; top: 15%; left: -2rem; width: 9rem; height: 9rem; }
+.game .section-heading > p.game__instructions:last-child {
+  max-width: 38rem;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+}
 .game-board { position: relative; z-index: 2; max-width: 58rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.5rem; background: var(--paper); box-shadow: var(--shadow); text-align: center; }
 .word-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; }
 .word-grid button {
