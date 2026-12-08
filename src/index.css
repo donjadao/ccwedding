@@ -788,6 +788,30 @@ img { display: block; max-width: 100%; }
   margin: auto;
 }
 #rsvp-widget { min-height: 12rem; }
+.rsvp__refresh {
+  display: block;
+  margin: 1rem auto 0;
+  padding: .55rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-moss);
+  cursor: pointer;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.rsvp__refresh:hover {
+  border-color: var(--theme-bloom);
+  color: var(--theme-bloom);
+  transform: translateY(-1px);
+}
+.rsvp__refresh:focus-visible {
+  outline: 2px solid var(--theme-bloom);
+  outline-offset: 3px;
+}
 .rsvp__fallback {
   margin: 1.25rem 0 0;
   color: var(--theme-moss);
