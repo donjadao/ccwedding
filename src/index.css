@@ -619,16 +619,22 @@ img { display: block; max-width: 100%; }
 }
 .word-grid button:hover { transform: translateY(-2px); border-color: var(--theme-bloom); }
 .word-grid button.selected { background: var(--theme-ink); color: var(--theme-gardenia); transform: rotate(-1deg) translateY(-2px); }
-.solved-groups { display: grid; gap: .55rem; margin-bottom: .55rem; }
-.solved-group { position: relative; display: grid; place-items: center; min-height: 6rem; overflow: hidden; border-radius: 1rem; }
-.solved-group img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; }
+.solved-groups { display: grid; margin-bottom: .55rem; }
+.solved-groups--revealing {
+  overflow: hidden;
+  border-radius: 1rem;
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-ink) 12%, transparent);
+}
+.solved-group { position: relative; display: grid; min-height: 6rem; place-items: center; }
 .solved-group div { position: relative; z-index: 1; display: grid; gap: .4rem; padding: 1rem; }
 .solved-group b { font: 600 .78rem var(--font-sans); letter-spacing: .1em; text-transform: uppercase; }
 .solved-group span { font-size: .68rem; }
-.solved-group.coral { background: var(--theme-bloom); color: white; }
-.solved-group.green { background: var(--theme-moss); color: white; }
-.solved-group.orange { background: var(--orange); color: white; }
-.solved-group.yellow { background: var(--lemon); }
+.solved-group.coral { background: color-mix(in srgb, var(--theme-bloom) 72%, transparent); color: white; }
+.solved-group.green { background: color-mix(in srgb, var(--theme-moss) 72%, transparent); color: white; }
+.solved-group.orange { background: color-mix(in srgb, var(--orange) 72%, transparent); color: white; }
+.solved-group.yellow { background: color-mix(in srgb, var(--lemon) 72%, transparent); }
 .game__message { min-height: 1.5rem; margin: 1.5rem 0 1rem; font: italic 1rem var(--font-display); }
 .mistakes { display: flex; align-items: center; justify-content: center; gap: .45rem; }
 .mistakes span { margin-right: .3rem; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
