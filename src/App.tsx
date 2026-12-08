@@ -251,7 +251,7 @@ function Hero() {
       </div>
       <div className="polaroid hero__photo">
         <span className="tape" />
-        <img src={WavesPic} alt="Chi Tai and Christine together" />
+        <img src={wavesPic} alt="Chi Tai and Christine together" />
         <p>wow what a cool pic ♡</p>
       </div>
       <div
