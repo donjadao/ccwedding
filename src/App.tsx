@@ -27,14 +27,13 @@ import calcifer from "./imports/ghibli/calcifer.png"
 import toto from "./imports/ghibli/toto.png"
 import jiji from "./imports/ghibli/jiji.png"
 
-import WavesPic from "./imports/SanDiego/pic10.jpg"
-import Reading from "./imports/SanDiego/pic5.jpg"
-import HandHolding from "./imports/SanDiego/pic11.jpg"
-import bnwLaughing from "./imports/SanDiego/pic1.jpg"
-import Walking from "./imports/SanDiego/pic8.jpg"
-import ShoulderCloseUp from "./imports/SanDiego/pic13.jpg"
-import spinning from "./imports/SanDiego/pic3.jpg"
-import bnwCheektoCheek from "./imports/SanDiego/pic9.jpg"
+import wavesPic from "./imports/waves.png"
+import frolick from "./imports/GalleryPics/1.png"
+import aura from "./imports/GalleryPics/2.png"
+import sprawled from "./imports/GalleryPics/3.png"
+import pointing from "./imports/GalleryPics/4.png"
+import reading from "./imports/GalleryPics/5.png"
+import laughing from "./imports/GalleryPics/6.png"
 
 const WEDDING_DATE = new Date("2027-05-01T13:00:00-05:00").getTime()
 
@@ -471,6 +470,14 @@ function WeddingParty() {
   )
 }
 
+import wavesPic from "./imports/waves.png"
+import frolick from "./imports/GalleryPics/1.png"
+import aura from "./imports/GalleryPics/2.png"
+import sprawled from "./imports/GalleryPics/3.png"
+import pointing from "./imports/GalleryPics/4.png"
+import reading from "./imports/GalleryPics/5.png"
+import laughing from "./imports/GalleryPics/6.png"
+
 const galleryPhotos = [
   {
     src: couplePhoto,
@@ -478,34 +485,34 @@ const galleryPhotos = [
     caption: "The two of us",
   },
   {
-    src: Reading,
-    alt: "Image of Couple Reading on Grassy Field",
-    caption: "Reading",
+    src: frolick,
+    alt: "Image of Couple frolicking",
+    caption: "Take Time to Frolic",
   },
   {
-    src: HandHolding,
-    alt: "Couple Holding Hands infront of rocky cliff",
-    caption: "Wow they're holding hands",
+    src: aura,
+    alt: "Couple aura farming on the beach",
+    caption: "Aura Farming",
   },
   {
-    src: bnwLaughing,
-    alt: "Chi Tai and Christine laughing at a joke",
-    caption: "Har Har Har",
+    src: sprawled,
+    alt: "Chi Tai and Christine sprawled on a grassy field",
+    caption: "Together Forever",
   },
   {
-    src: Walking,
-    alt: "Chi Tai and Christine walking on a beach path",
-    caption: "A Rocky Aisle",
+    src: pointing,
+    alt: "Chi Tai and Christine looking at the sunset",
+    caption: "The Future Looks Bright",
   },
   {
-    src: spinning,
-    alt: "Chi Tai Spinning Christine",
-    caption: "A Spin",
+    src: reading,
+    alt: "Chi Tai reading to Christine",
+    caption: "The story of Us",
   },
   {
-    src: bnwCheektoCheek,
-    alt: "Chi Tai and Christine together",
-    caption: "This is my favorite photo",
+    src: laughing,
+    alt: "Chi Tai and Christine Laughing",
+    caption: "This guy got Jokes",
   },
 ]
 
