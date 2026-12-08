@@ -297,6 +297,7 @@ img { display: block; max-width: 100%; }
 .wedding-party,
 .gallery,
 .game,
+.faq,
 .rsvp {
   box-shadow: 0 -1.35rem 2.75rem color-mix(in srgb, var(--theme-ink) 10%, transparent);
 }
@@ -429,6 +430,18 @@ img { display: block; max-width: 100%; }
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+}
+.party-person__placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, color-mix(in srgb, white 56%, transparent), transparent 24%),
+    linear-gradient(145deg, var(--blush), var(--lemon));
+  color: var(--theme-moss);
+  font: 500 1.45rem var(--font-display);
 }
 .party-couple__label {
   position: absolute;
@@ -623,8 +636,124 @@ img { display: block; max-width: 100%; }
 .mistakes i.filled { background: var(--theme-bloom); }
 .game__actions { display: flex; justify-content: center; gap: .7rem; margin-top: 1.5rem; }
 
-.rsvp {
+.faq {
   z-index: 6;
+  background-color: var(--paper-oat);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 1.4rem,
+    color-mix(in srgb, var(--theme-moss) 5%, transparent) 1.45rem
+  );
+}
+.faq__list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: .8rem;
+  max-width: 52rem;
+  margin: auto;
+}
+.faq__item {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  box-shadow: 0 .55rem 1.5rem color-mix(in srgb, var(--theme-ink) 7%, transparent);
+}
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.3rem 1.5rem;
+  cursor: pointer;
+  font: 500 1.05rem/1.35 var(--font-display);
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible {
+  border-radius: 1rem;
+  outline: 2px solid var(--theme-bloom);
+  outline-offset: 3px;
+}
+.faq__plus {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+.faq__plus::before,
+.faq__plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: var(--theme-bloom);
+  transform: translate(-50%, -50%);
+  transition: transform .2s ease;
+}
+.faq__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__item[open] .faq__plus::after { transform: translate(-50%, -50%) rotate(0); }
+.faq__answer {
+  margin: 0;
+  padding: 0 3.5rem 1.4rem 1.5rem;
+}
+.faq__answer > p {
+  margin: 0;
+  font: .92rem/1.75 var(--font-sans);
+}
+.faq__link-placeholder {
+  display: inline-flex;
+  margin-top: 1rem;
+  padding: .65rem 1rem;
+  border: 1px dashed var(--theme-moss);
+  border-radius: 999px;
+  color: var(--theme-moss);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.faq__map-placeholder {
+  position: relative;
+  display: grid;
+  min-height: 17rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px dashed color-mix(in srgb, var(--theme-moss) 55%, transparent);
+  border-radius: 1rem;
+  background:
+    linear-gradient(30deg, transparent 48%, color-mix(in srgb, var(--theme-moss) 8%, transparent) 49%, color-mix(in srgb, var(--theme-moss) 8%, transparent) 51%, transparent 52%) 0 0/3rem 3rem,
+    var(--paper-light);
+  place-content: center;
+  text-align: center;
+}
+.faq__map-placeholder strong,
+.faq__map-placeholder small { position: relative; z-index: 2; }
+.faq__map-placeholder strong { font: 500 1.25rem var(--font-display); }
+.faq__map-placeholder small { margin-top: .35rem; color: var(--theme-moss); }
+.faq__map-road {
+  position: absolute;
+  z-index: 1;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.faq__map-road--horizontal { top: 28%; left: -5%; width: 110%; height: 2rem; transform: rotate(-4deg); }
+.faq__map-road--vertical { top: -10%; right: 18%; width: 2.2rem; height: 120%; transform: rotate(12deg); }
+.faq__map-block {
+  position: absolute;
+  z-index: 1;
+  border: 2px solid color-mix(in srgb, var(--lemon) 70%, var(--orange));
+  background: color-mix(in srgb, var(--lemon) 62%, transparent);
+}
+.faq__map-block--one { top: 10%; left: 8%; width: 20%; height: 20%; transform: rotate(-4deg); }
+.faq__map-block--two { right: 7%; bottom: 12%; width: 24%; height: 23%; transform: rotate(5deg); }
+.faq__map-block--three { bottom: 10%; left: 12%; width: 16%; height: 18%; transform: rotate(2deg); }
+
+.rsvp {
+  z-index: 7;
   overflow: hidden;
   background-color: var(--paper-light);
   background-image:
@@ -637,42 +766,95 @@ img { display: block; max-width: 100%; }
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: 2.5rem;
   max-width: 68rem;
   margin: auto;
   padding: clamp(2rem, 6vw, 5rem);
   background: var(--paper);
   box-shadow: var(--shadow);
 }
+.rsvp__intro { max-width: 42rem; margin: auto; text-align: center; }
 .rsvp__intro > p:not(.eyebrow) { font: 1rem/1.75 var(--font-display); }
-.rsvp__intro img { width: 8rem; margin-top: 2rem; opacity: .75; }
-.rsvp form { display: grid; gap: 1.35rem; }
-.rsvp label { display: grid; gap: .45rem; color: var(--theme-moss); font-size: .62rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
-.rsvp input, .rsvp select, .rsvp textarea {
+.rsvp__intro img { width: 6rem; margin: 2rem auto 0; opacity: .75; }
+.rsvp__widget {
   width: 100%;
-  padding: .75rem .2rem;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  outline: none;
-  background: transparent;
-  color: var(--theme-ink);
-  font-size: .9rem;
-  letter-spacing: 0;
-  text-transform: none;
+  max-width: 48rem;
+  margin: auto;
 }
-.rsvp input:focus, .rsvp select:focus, .rsvp textarea:focus { border-color: var(--theme-bloom); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.rsvp form .pill { justify-self: start; margin-top: .5rem; }
-.rsvp__thanks { align-self: center; text-align: center; }
-.rsvp__thanks .artwork { width: 4rem; height: 4rem; margin: auto; }
-.rsvp__thanks h3 { color: var(--theme-bloom); font: 500 2rem var(--font-display); }
-.rsvp__thanks p { font: italic 1rem var(--font-display); }
+#rsvp-widget { min-height: 12rem; }
+.rsvp__fallback {
+  margin: 1.25rem 0 0;
+  color: var(--theme-moss);
+  font-size: .72rem;
+  text-align: center;
+}
+.rsvp__fallback a {
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+}
+#widget-oursvp #my-rsvp {
+  border: 1px solid #c8d0b8;
+  box-shadow: none;
+}
+#my-rsvp .rsvp-title {
+  font-family: Baskerville, "Book Antiqua", Georgia, serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+#my-rsvp .rsvp-font,
+#my-rsvp .rsvp-font label,
+#my-rsvp p {
+  font-family: Baskerville, "Book Antiqua", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+#my-rsvp .rsvp-date {
+  font-family: Baskerville, "Book Antiqua", Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .06em;
+}
+#my-rsvp .rsvp-btn {
+  padding: 14px 32px;
+  font-family: Baskerville, "Book Antiqua", Georgia, serif;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+#my-rsvp .rsvp-btn:hover {
+  border-color: #5a6b4f;
+  background-color: #5a6b4f;
+  color: #f0ede1;
+}
+#my-rsvp .rsvp-form input[type="text"] {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid #8fa080;
+  border-radius: 0;
+  background: transparent;
+  color: #3f4b36;
+  font-family: Baskerville, "Book Antiqua", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+}
+#my-rsvp .rsvp-form input[type="text"]::placeholder {
+  color: rgb(63 75 54 / 45%);
+  font-style: italic;
+}
+#my-rsvp .rsvp-form input:focus {
+  outline: none;
+  box-shadow: none;
+}
 
 footer {
   position: relative;
-  z-index: 7;
+  z-index: 8;
   overflow: hidden;
   padding: 5rem 1.5rem 3rem;
   border-top: 1px solid var(--line);
