@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import calendarIconSvg from "./imports/calendar-icon.svg?raw"
 import citrusFruitImage from "./imports/watercolors/oranges.png"
 import pearFruitImage from "./imports/watercolors/lemons.png"
@@ -172,7 +172,7 @@ const navLinks = [
   ["FAQ", "faq"],
 ]
 
-function Nav() {
+function Nav({ musicControl }: { musicControl?: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -206,6 +206,7 @@ function Nav() {
         >
           RSVP
         </a>
+        {musicControl}
       </div>
       <button
         className={`menu-button ${open ? "menu-button--open" : ""}`}
@@ -222,6 +223,109 @@ function Nav() {
   )
 }
 
+const MUSIC_AUDIO_URL = `${import.meta.env.BASE_URL}wedding-music.mp3`
+
+function VinylRecord({ playing }: { playing: boolean }) {
+  return (
+    <svg
+      className="size-full motion-safe:animate-spin"
+      style={{ animationDuration: "4s", animationPlayState: playing ? "running" : "paused" }}
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+    >
+      <circle cx="24" cy="24" r="23" fill="#242b25" stroke="#111a13" strokeWidth="2" />
+      <g fill="none" stroke="#555e52" strokeWidth=".65">
+        {[12, 15, 18, 21].map((radius) => <circle key={radius} cx="24" cy="24" r={radius} />)}
+      </g>
+      <path d="M7.5 16A18.5 18.5 0 0 1 19 6.2m10 35.6a18.5 18.5 0 0 0 11.5-9.8" fill="none" stroke="#959b89" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M11 19a14 14 0 0 1 7-7m12 24a14 14 0 0 0 7-7" fill="none" stroke="#747e71" strokeWidth="1.1" strokeLinecap="round" />
+      <circle cx="24" cy="24" r="9.6" fill="var(--blush)" />
+      <path d="M17.5 24a6.5 6.5 0 0 1 6.5-6.5m0 13a6.5 6.5 0 0 0 6.5-6.5" fill="none" stroke="#a4464c" strokeWidth=".8" strokeLinecap="round" />
+      <circle cx="24" cy="24" r="1.6" fill="#242b25" />
+    </svg>
+  )
+}
+
+function WeddingNavigation({ musicAvailable }: { musicAvailable: boolean }) {
+  const [playback, setPlayback] = useState({ active: false, spinning: false })
+  const [musicError, setMusicError] = useState(false)
+  const audio = useRef<HTMLAudioElement>(null)
+
+  function resetPlayback() {
+    setPlayback({ active: false, spinning: false })
+  }
+
+  function showMusicError() {
+    resetPlayback()
+    setMusicError(true)
+  }
+
+  function toggleMusic() {
+    const track = audio.current
+    if (!track) return
+    if (!track.paused && !track.ended) {
+      track.pause()
+      return
+    }
+    setMusicError(false)
+    if (track.error) track.load()
+    void track.play().catch((error: unknown) => {
+      if (!(error instanceof DOMException && error.name === "AbortError")) showMusicError()
+    })
+  }
+
+  function musicButton(className: string) {
+    const label = playback.active ? "Pause music" : "Play music"
+    return (
+      <button
+        type="button"
+        className={`size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--theme-ink)] shadow-sm hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-ink)] ${className}`}
+        aria-label={label}
+        title={label}
+        aria-describedby={musicError ? "wedding-music-error" : undefined}
+        onClick={toggleMusic}
+      >
+        <VinylRecord playing={playback.spinning} />
+        <span className="absolute -right-0.5 -bottom-0.5 grid size-6 place-items-center rounded-full border border-[var(--theme-ink)] bg-[var(--theme-gardenia)] text-[var(--theme-ink)]" aria-hidden="true">
+          <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {playback.active ? (
+              <path d="M9 6v12m6-12v12" strokeWidth="3" />
+            ) : (
+              <path d="m9 5 11 7-11 7Z" fill="currentColor" />
+            )}
+          </svg>
+        </span>
+      </button>
+    )
+  }
+
+  return (
+    <>
+      <Nav musicControl={musicAvailable && musicButton("relative inline-flex [@media(max-width:850px)]:hidden")} />
+      {musicAvailable && musicButton("fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[45] hidden shadow-[var(--shadow)] [@media(max-width:850px)]:inline-flex")}
+      <audio
+        ref={audio}
+        src={MUSIC_AUDIO_URL}
+        preload="none"
+        onPlay={() => setPlayback({ active: true, spinning: false })}
+        onPlaying={() => setPlayback({ active: true, spinning: true })}
+        onWaiting={(event) => setPlayback({ active: !event.currentTarget.paused, spinning: false })}
+        onPause={resetPlayback}
+        onEnded={resetPlayback}
+        onError={showMusicError}
+      />
+      {musicAvailable && musicError && (
+        <p
+          id="wedding-music-error"
+          role="status"
+          className="fixed top-20 right-4 z-[45] m-0 max-w-[calc(100%-2rem)] rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--theme-ink)] shadow-sm [@media(max-width:850px)]:top-auto [@media(max-width:850px)]:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)]"
+        >
+          Music couldn’t play. Tap the record to try again.
+        </p>
+      )}
+    </>
+  )
+}
 function Hero() {
   const { days, hours, minutes } = useCountdown()
   return (
@@ -859,6 +963,9 @@ const RSVP_STYLE_PROPERTIES = {
 const RSVP_FALLBACK_URL =
   "https://www.oursvp.app/events?id=wmclxgHmG5z3Nbh7PNDD&bgColor=F0EDE1&textColor=3F4B36&headingColor=2F3A2B&dateColor=6E7A5C&accentColor=5A6B4F&buttonBgColor=transparent&buttonTextColor=2F3A2B&buttonBorderColor=8FA080&buttonBorderRadius=999&buttonBorderWidth=1"
 
+// This shared code only controls visibility on the wedding site.
+const RSVP_PASSWORD = "Clementine2027"
+
 function OursvpWidget() {
   const [refreshCount, setRefreshCount] = useState(0)
 
@@ -935,6 +1042,26 @@ function OursvpWidget() {
 }
 
 function RSVP() {
+  const [unlocked, setUnlocked] = useState(false)
+  const [incorrect, setIncorrect] = useState(false)
+  const passwordInput = useRef<HTMLInputElement>(null)
+  const formHeading = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    if (unlocked) formHeading.current?.focus()
+  }, [unlocked])
+
+  function unlockRsvp(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const password = new FormData(event.currentTarget).get("password")
+    if (typeof password === "string" && password.trim() === RSVP_PASSWORD) {
+      setUnlocked(true)
+      return
+    }
+    setIncorrect(true)
+    passwordInput.current?.focus()
+  }
+
   return (
     <section className="rsvp section" id="rsvp">
       <div className="rsvp__card">
@@ -948,14 +1075,62 @@ function RSVP() {
           <Monogram />
         </div>
         <div className="rsvp__widget">
-          <OursvpWidget />
-          <p className="rsvp__fallback">
-            Having trouble with the form?{" "}
-            <a href={RSVP_FALLBACK_URL} target="_blank" rel="noreferrer">
-              Open RSVP in a new tab
-            </a>
-            .
-          </p>
+          {unlocked ? (
+            <>
+              <h3
+                ref={formHeading}
+                tabIndex={-1}
+                className="mb-4 text-center font-[var(--font-display)] text-lg outline-offset-4"
+              >
+                Wedding RSVP form
+              </h3>
+              <OursvpWidget />
+              <p className="rsvp__fallback">
+                Having trouble with the form?{" "}
+                <a href={RSVP_FALLBACK_URL} target="_blank" rel="noreferrer">
+                  Open RSVP in a new tab
+                </a>
+                .
+              </p>
+            </>
+          ) : (
+            <form
+              className="mx-auto grid w-full max-w-sm gap-4 rounded-2xl border border-[var(--line)] bg-[var(--paper-light)] p-4 sm:p-6"
+              onSubmit={unlockRsvp}
+            >
+              <p id="rsvp-password-help" className="text-sm leading-relaxed">
+                Enter the RSVP password to open the form.
+              </p>
+              <div className="grid min-w-0 gap-2">
+                <label htmlFor="rsvp-password" className="text-sm font-semibold">
+                  RSVP password
+                </label>
+                <input
+                  ref={passwordInput}
+                  id="rsvp-password"
+                  name="password"
+                  type="password"
+                  autoComplete="off"
+                  required
+                  aria-invalid={incorrect}
+                  aria-describedby={`rsvp-password-help${incorrect ? " rsvp-password-error" : ""}`}
+                  onChange={() => setIncorrect(false)}
+                  className="min-h-11 w-full min-w-0 rounded-lg border border-[var(--theme-moss)] bg-[var(--paper)] px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-ink)]"
+                />
+                {incorrect && (
+                  <p id="rsvp-password-error" role="alert" className="text-sm text-[#9b2634]">
+                    That password didn’t match. Please try again.
+                  </p>
+                )}
+              </div>
+              <button
+                type="submit"
+                className="min-h-11 cursor-pointer rounded-full bg-[var(--theme-ink)] px-4 py-2 text-sm font-semibold text-[var(--theme-gardenia)] hover:bg-[#3d5842] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-ink)]"
+              >
+                Unlock RSVP
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
@@ -978,7 +1153,7 @@ export default function App() {
   return (
     <>
       {!introComplete && <Intro onComplete={() => setIntroComplete(true)} />}
-      <Nav />
+      <WeddingNavigation musicAvailable={introComplete} />
       <main>
         <Hero />
         <Details />
