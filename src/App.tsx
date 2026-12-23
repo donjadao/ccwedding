@@ -408,6 +408,42 @@ const eventDetails = [
   },
 ]
 
+const RECEPTION_PARKING_MAP = `${import.meta.env.BASE_URL}reception-parking-map.png`
+
+function ReceptionParkingMap() {
+  const [mapUnavailable, setMapUnavailable] = useState(false)
+
+  return (
+    <figure className="mt-4 grid gap-3 rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-3 text-[var(--theme-ink)] sm:p-4">
+      <figcaption className="text-sm font-semibold">Civic Center Music Hall reception parking map</figcaption>
+      {mapUnavailable ? (
+        <p role="status" className="text-sm">The map preview couldn’t load. You can still use the parking notes below.</p>
+      ) : (
+        <img
+          src={RECEPTION_PARKING_MAP}
+          width={4000}
+          height={3091}
+          loading="lazy"
+          onError={() => setMapUnavailable(true)}
+          className="h-auto w-full rounded-xl"
+          alt="Annotated overhead map of Civic Center Music Hall with street parking highlighted in yellow, no-parking lots marked in red, and the front box office marked in blue."
+        />
+      )}
+      <p className="text-sm leading-relaxed">
+        Street parking is highlighted along Couch Drive and Colcord Drive. Please avoid the lots marked “Parking Not Permitted.” The front box office is marked on Channing Drive.
+      </p>
+      <a
+        href={RECEPTION_PARKING_MAP}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 w-fit items-center rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-ink)]"
+      >
+        Open full-size map<span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </figure>
+  )
+}
+
 function Details() {
   return (
     <section className="details section scallop" id="details">
@@ -856,15 +892,15 @@ const faqItems = [
       "We have reserved a block of rooms at Fordson Hotel. Please book through our hotel link by 1 April 2027 to receive our group discount rate.",
     linkPlaceholder: "Hotel booking link coming soon",
   },
+   {
+    question: "Do I have to be Catholic or religious to attend the ceremony?",
+    answer:
+      "No, not at all! Everyone is absolutely welcome, and we would love you to be present for the wedding Mass. It is such a special and meaningful part of our marriage celebration, and sharing this moment with the people we love most would make it even more memorable.",
+  },
   {
     question: "What time should I arrive?",
     answer:
       "Our wedding Mass begins promptly at 2:00 PM. We recommend arriving 15–30 minutes early to park, settle in, and grab a seat.",
-  },
-  {
-    question: "Do I have to be Catholic or religious to attend the ceremony?",
-    answer:
-      "No, not at all! Everyone is absolutely welcome, and we would love you to be present for the wedding Mass. It is such a special and meaningful part of our marriage celebration, and sharing this moment with the people we love most would make it even more memorable.",
   },
   {
     question: "What is the dress code?",
@@ -879,8 +915,8 @@ const faqItems = [
   {
     question: "Is there parking at the venue?",
     answer:
-      "Yes, free parking is available on-site at the venue. The yellow highlighted areas on the parking map will indicate public parking locations, but please note that spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so don’t worry about paying a meter—you might just have to walk a bit.",
-    hasMapPlaceholder: true,
+      "Yes, free parking is available on-site at the venue. The yellow areas on the map show public parking locations, but spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so don’t worry about paying a meter—you might just have to walk a bit.",
+    showParkingMap: true,
   },
 ]
 
@@ -906,21 +942,7 @@ function FAQ() {
                   {item.linkPlaceholder}
                 </span>
               )}
-              {item.hasMapPlaceholder && (
-                <div
-                  className="faq__map-placeholder"
-                  role="img"
-                  aria-label="Placeholder for a map of public parking near the venue"
-                >
-                  <span className="faq__map-road faq__map-road--horizontal" />
-                  <span className="faq__map-road faq__map-road--vertical" />
-                  <span className="faq__map-block faq__map-block--one" />
-                  <span className="faq__map-block faq__map-block--two" />
-                  <span className="faq__map-block faq__map-block--three" />
-                  <strong>Parking map coming soon</strong>
-                  <small>Public parking areas will be highlighted in yellow.</small>
-                </div>
-              )}
+              {item.showParkingMap && <ReceptionParkingMap />}
             </div>
           </details>
         ))}
