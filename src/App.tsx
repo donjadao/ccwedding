@@ -155,7 +155,7 @@ function Intro({ onComplete }: { onComplete: () => void }) {
       />
       <div className="intro__seal">
         <Monogram className="intro__logo" />
-        <p>Chi Tai & Christine</p>
+        <p>Chí Tài & Christine</p>
         <span>05 · 01 · 2027</span>
       </div>
       <button className="intro__skip" onClick={skip} type="button">
@@ -192,7 +192,7 @@ function Nav({ musicControl }: { musicControl?: ReactNode }) {
         aria-label="Chi Tai and Christine, home"
       >
         <Monogram />
-        <span className="nav__name">Chi Tai & Christine</span>
+        <span className="nav__name">Chí Tài & Christine</span>
       </a>
       <div className={`nav__links ${open ? "nav__links--open" : ""}`}>
         {navLinks.map(([label, id]) => (
@@ -344,7 +344,7 @@ function Hero() {
       <div className="hero__copy">
         <p className="eyebrow">Welcome to our wedding website</p>
         <h1>
-          Chi Tai <em>&</em>
+          Chí Tài <em>&</em>
           <strong>Christine</strong>
         </h1>
         <p className="hero__tagline">something corny</p>
@@ -389,7 +389,7 @@ const eventDetails = [
     icon: calendarIconSvg,
     label: "Wedding Ceremony",
     time: "2:00 PM",
-    title: "St. Andrew Dung Lac Catholic Church",
+    title: "St. Andrew Dũng Lạc Catholic Church",
     address: "3115 SW 59th St, Oklahoma City, OK 73159",
   },
   {
@@ -448,20 +448,20 @@ type WeddingPartyMember = {
 
 const bridesParty: WeddingPartyMember[] = [
   { name: "Victoria Sestak", role: "Matron of Honor", image: victoriaPhoto },
-  { name: "Lilian Hoang", role: "Maid of Honor", image: lilianPhoto },
+  { name: "Lilian Hoàng", role: "Maid of Honor", image: lilianPhoto },
   { name: "Helen McGlauflin", role: "Bridesmaid", image: helenPhoto },
-  { name: "BreAnna Le", role: "Bridesmaid", image: breAnnaPhoto },
+  { name: "BreAnna Lê", role: "Bridesmaid", image: breAnnaPhoto },
   { name: "Anet Zacharia", role: "Bridesmaid", image: anetPhoto },
-  { name: "Leslie Pham", role: "Bridesmaid", image: lesliePhoto },
+  { name: "Leslie Phạm", role: "Bridesmaid", image: lesliePhoto },
 ]
 
 const groomsParty: WeddingPartyMember[] = [
   { name: "David Emesiani", role: "Best Man" },
-  { name: "Long Pham", role: "Groomsman" },
-  { name: "Lan Pham", role: "Groomsman" },
+  { name: "Long Phạm", role: "Groomsman" },
+  { name: "Lan Phạm", role: "Groomsman" },
   { name: "Andy Phamille", role: "Groomsman" },
   { name: "Tony Phamille", role: "Groomsman" },
-  { name: "Danny Pham", role: "Groomsman" },
+  { name: "Danny Phạm", role: "Groomsman" },
 ]
 
 type WeddingPartySide = "bride" | "groom"
@@ -566,7 +566,7 @@ function WeddingParty() {
         <div className="party-web__heart" aria-hidden="true">
           <Monogram />
         </div>
-        {renderSide("groom", "Chi Tai", "Groom", ctPhoto, groomsParty)}
+        {renderSide("groom", "Chí Tài", "Groom", ctPhoto, groomsParty)}
       </div>
       <p className="party-hint">
         Hover or focus on each portrait to see their name and role.
@@ -645,7 +645,7 @@ const connectionGroups = [
   {
     key: "CC initialism",
     title: "CC initialism",
-    words: ["Chi Tai, Christine", "Civic Center", "Con Chúa", "Cute Couple"],
+    words: ["Chí Tài, Christine", "Civic Center", "Con Chúa", "Cute Couple"],
     className: "coral",
   },
   {
@@ -1142,7 +1142,7 @@ function Footer() {
   return (
     <footer>
       <Monogram />
-      <h2>Chi Tai & Christine</h2>
+      <h2>Chí Tài & Christine</h2>
       <p>1 May 2027 · Oklahoma City, Oklahoma</p>
       <span>Made with love for our favorite people</span>
     </footer>
