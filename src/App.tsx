@@ -912,11 +912,11 @@ const faqItems = [
     answer:
       "We have a strict guest limit to stay within our venue capacity. Your invitation will explicitly name everyone invited (for example, “John Pham & Guest” or just “John Pham”). Thank you for understanding!",
   },
-  {
+ {
     question: "Is there parking at the venue?",
     answer:
-      'Yes, free parking is available on-site at the venue. A map of parking options around the building is shown below. The yellow highlighted areas indicate public parking locations, but please note that spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so do not worry about paying a meter, you might just have to walk a bit :)"
-      showParkingMap: true,
+      "Yes, free parking is available on-site at the venue. A map of parking options around the building is shown below. The yellow highlighted areas indicate public parking locations, but please note that spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so don't worry about paying a meter, you might just have to walk a bit :)",
+    hasMapPlaceholder: true,
   },
 ]
 
