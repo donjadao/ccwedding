@@ -1071,7 +1071,7 @@ function RSVP() {
           <h2>Will you join us?</h2>
           <p>
             We would be honored to celebrate with you. Please send your reply by
-            March 1, 2027.
+            April 1, 2027.
           </p>
           <Monogram />
         </div>
