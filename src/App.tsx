@@ -915,8 +915,8 @@ const faqItems = [
   {
     question: "Is there parking at the venue?",
     answer:
-      "Yes, free parking is available on-site at the venue. The yellow areas on the map show public parking locations, but spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so don’t worry about paying a meter—you might just have to walk a bit.",
-    showParkingMap: true,
+      'Yes, free parking is available on-site at the venue. A map of parking options around the building is shown below. The yellow highlighted areas indicate public parking locations, but please note that spaces are limited. We highly recommend carpooling with other guests if you are able! If there are no more available spots surrounding the building, parking anywhere in the downtown area is free on weekends, so do not worry about paying a meter, you might just have to walk a bit :)"
+      showParkingMap: true,
   },
 ]
 
