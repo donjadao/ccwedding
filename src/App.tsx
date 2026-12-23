@@ -429,9 +429,6 @@ function ReceptionParkingMap() {
           alt="Annotated overhead map of Civic Center Music Hall with street parking highlighted in yellow, no-parking lots marked in red, and the front box office marked in blue."
         />
       )}
-      <p className="text-sm leading-relaxed">
-        Street parking is highlighted along Couch Drive and Colcord Drive. Please avoid the lots marked “Parking Not Permitted.” The front box office is marked on Channing Drive.
-      </p>
       <a
         href={RECEPTION_PARKING_MAP}
         target="_blank"
