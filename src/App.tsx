@@ -19,6 +19,7 @@ import helenPhoto from "./imports/WeddingPFP/Helen.png"
 import lesliePhoto from "./imports/WeddingPFP/Leslie.png"
 import lilianPhoto from "./imports/WeddingPFP/Lilian.png"
 import victoriaPhoto from "./imports/WeddingPFP/Victoria.png"
+import davidPhoto from "./imports/WeddingPFP/David.png"
 
 import soot1 from "./imports/ghibli/soot1.png"
 import soot2 from "./imports/ghibli/soot2.png"
@@ -489,7 +490,7 @@ const bridesParty: WeddingPartyMember[] = [
 ]
 
 const groomsParty: WeddingPartyMember[] = [
-  { name: "David Emesiani", role: "Best Man" },
+  { name: "David Emesiani", role: "Best Man", image: davidPhoto },
   { name: "Long Phạm", role: "Groomsman" },
   { name: "Lan Phạm", role: "Groomsman" },
   { name: "Andy Phamille", role: "Groomsman" },
