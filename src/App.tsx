@@ -964,7 +964,7 @@ const RSVP_FALLBACK_URL =
   "https://www.oursvp.app/events?id=wmclxgHmG5z3Nbh7PNDD&bgColor=F0EDE1&textColor=3F4B36&headingColor=2F3A2B&dateColor=6E7A5C&accentColor=5A6B4F&buttonBgColor=transparent&buttonTextColor=2F3A2B&buttonBorderColor=8FA080&buttonBorderRadius=999&buttonBorderWidth=1"
 
 // This shared code only controls visibility on the wedding site.
-const RSVP_PASSWORD = "Clementine2027"
+const RSVP_PASSWORD = "2027"
 
 function OursvpWidget() {
   const [refreshCount, setRefreshCount] = useState(0)
