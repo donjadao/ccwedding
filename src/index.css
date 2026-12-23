@@ -43,6 +43,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
+@media (any-hover: hover) and (any-pointer: fine) {
+  html { cursor: url("/cursor1.png") 2 2, auto; }
+
+  :is(a[href], button, summary, select, label[for], [role="button"], [role="link"], input:is([type="button"], [type="submit"], [type="reset"], [type="image"], [type="checkbox"], [type="radio"], [type="file"])):not(:disabled, [aria-disabled="true"]) {
+    cursor: url("/cursor2.png") 6 6, pointer;
+  }
+
+  :is(textarea, input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="tel"], [type="url"], [type="number"]), [contenteditable]:not([contenteditable="false"])) {
+    cursor: text;
+  }
+}
+
 .artwork { display: block; line-height: 0; }
 .artwork > svg { width: 100%; height: 100%; display: block; }
 .rolling-fruit-shell { display: block; pointer-events: none; }
