@@ -34,6 +34,7 @@ import sprawled from "./imports/GalleryPics/3.png"
 import pointing from "./imports/GalleryPics/4.png"
 import reading from "./imports/GalleryPics/5.png"
 import laughing from "./imports/GalleryPics/6.png"
+import connections from "./imports/connections.png"
 
 const WEDDING_DATE = new Date("2027-05-01T13:00:00-05:00").getTime()
 
@@ -776,7 +777,7 @@ function ConnectionsGame() {
           }`}
           style={
             solved.length
-              ? { backgroundImage: `url(${couplePhoto})` }
+              ? { backgroundImage: `url(${connections})` }
               : undefined
           }
         >
