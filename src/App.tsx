@@ -395,7 +395,7 @@ const eventDetails = [
   },
   {
     icon: calendarIconSvg,
-    label: "Coctail Hour",
+    label: "Cocktail Hour",
     time: "5:00-6:00 PM",
     title: "Civic Center Music Hall",
     address: "201 N Walker Ave, Oklahoma City, OK 73102",
